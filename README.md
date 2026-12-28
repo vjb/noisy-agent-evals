@@ -104,7 +104,7 @@ The statistics are checked against cases worked out by hand, and each picker fil
 
 ## More
 
-[Proof for the claims here](docs/PROOF.md) · [Case study](docs/CASE_STUDY.md) · [Lessons learned](LESSONS.md) · [Guide for coding agents](AGENTS.md)
+[Proof for the claims here](docs/PROOF.md) · [Case study](docs/CASE_STUDY.md) · [Lessons learned](LESSONS.md) · [Guide for coding agents](AGENTS.md) · [Agent skill](.claude/skills/noisy-eval-gating/SKILL.md)
 
 ## Credits and licence
 
