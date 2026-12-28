@@ -6,7 +6,7 @@ import sys
 
 import pytest
 
-from noisy_agent_evals.paired_compare import compare_items, compare_runs, keep, mcnemar_exact, outcomes
+from noisy_agent_evals.paired_compare import compare_items, compare_runs, keep, mcnemar_exact, outcomes, report
 
 
 def side(table):
@@ -48,6 +48,13 @@ def test_item_rates_by_hand_with_different_repeat_counts():
     r = compare_items(side({"a": "1000", "b": "0000"}), side({"a": "11", "b": "00"}))
     assert (r.delta, r.se, r.z) == (pytest.approx(3 / 8), pytest.approx(3 / 8), pytest.approx(1))
     assert (r.base_runs, r.arm_runs, r.p) == (8, 4, None)
+
+
+def test_report_says_when_a_rate_is_an_average_over_items():
+    # Item a solves 1 run of 4 and b 0 of 1: the mean item rate is 12.5%, though 1 of 5 runs is 20%.
+    base = side({"a": "1000", "b": "0"})
+    assert "base 1/5 (mean item rate 12.50%)" in report(compare_items(base, base))
+    assert "base 1/5 (20.00%)" in report(compare_runs(base, base))
 
 
 def test_both_methods_agree_when_repeats_are_equal():

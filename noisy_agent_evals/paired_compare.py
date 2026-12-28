@@ -144,10 +144,12 @@ def keep(result, min_z, max_p=None):
 
 
 def report(r):
+    # Only a comparison by run has a p. By item, the rate is an average over items and needn't equal solved / runs.
+    label = "mean item rate " if r.p is None else ""
     lines = [
         f"items {r.items}, runs {r.base_runs} base / {r.arm_runs} arm",
-        f"base {r.base_solved}/{r.base_runs} ({100 * r.base_rate:.2f}%)  arm {r.arm_solved}/{r.arm_runs} "
-        f"({100 * r.arm_rate:.2f}%)  delta {100 * r.delta:+.2f} points",
+        f"base {r.base_solved}/{r.base_runs} ({label}{100 * r.base_rate:.2f}%)  arm {r.arm_solved}/{r.arm_runs} "
+        f"({label}{100 * r.arm_rate:.2f}%)  delta {100 * r.delta:+.2f} points",
         f"item-clustered SE {100 * r.se:.2f} points  z " + ("undefined" if r.z is None else f"{r.z:+.2f}"),
         f"items up/down {r.items_up}/{r.items_down}",
     ]
