@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noisy-agent-evals"
+version = "0.1.0"
+description = "Tell a real improvement in a small-model coding agent from luck."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["noisy_agent_evals"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
