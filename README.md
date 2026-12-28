@@ -10,18 +10,17 @@ E4B, a small open model, to fix real GitHub issues for a Kaggle contest.
 
 You need Python 3.8 or newer and git. There is nothing to install, and no keys.
 
-```
-git clone https://github.com/vjb/noisy-agent-evals
+```sh
+git clone https://github.com/vjb/noisy-agent-evals.git
 cd noisy-agent-evals
 python -m noisy_agent_evals.recompute
 ```
 
-It finished in under a second when tested. You should see two versions of the patch picker compared on 415 saved runs, 65
-solved against 66, then the results of the month's main experiment.
+It finished in under a second when tested. You should see two versions of the patch picker compared on 415 saved runs (65 solved against 66), the recorded totals across task sets `A+B` (the 78 tasks used to choose the design) and `C` (the 59 held back), and the 39 later experiments — naming the only two changes (`E91d` on `ABC` and `W1B` on `D`, an 83-repo check set) that reached a z-score of 2 on any split.
 
 To compare your own runs, or to choose between two patches:
 
-```
+```sh
 python -m noisy_agent_evals.paired_compare old.jsonl new.jsonl --min-z 2 --max-p 0.05
 python -m noisy_agent_evals.picker path/to/repo attempt1.patch attempt2.patch --out chosen.patch
 ```
@@ -35,7 +34,7 @@ and leaves your files alone.
 **Did it help?** `paired_compare` compares old and new results on the same tasks.
 
 ```mermaid
-flowchart LR
+flowchart TD
     C["One change to the agent"] --> R["Run old and new<br/>on the same tasks, several repeats"]
     R --> P["Pair runs by task and repeat"]
     P --> S["Standard error<br/>clustered by task"]
@@ -87,7 +86,7 @@ The table comes from the project's own log. The tests use simulated noise and ti
 
 ## Tests
 
-```
+```sh
 python -m pip install pytest
 python -m pytest
 ```
@@ -105,8 +104,7 @@ The statistics are checked against cases worked out by hand, and each picker fil
 
 ## More
 
-[Evidence for each claim](docs/PROOF.md), [lessons](LESSONS.md) and [notes for coding agents](AGENTS.md), which include
-a reusable skill for judging a change.
+[Proof for the claims here](docs/PROOF.md) · [Case study](docs/CASE_STUDY.md) · [Lessons learned](LESSONS.md) · [Guide for coding agents](AGENTS.md)
 
 ## Credits and licence
 
