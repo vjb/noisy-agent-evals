@@ -1,5 +1,5 @@
-"""Each test builds a tiny git repository and real patches, then checks which one the picker keeps and which filter
-decided."""
+"""The repositories and patches here are invented. Each test builds a tiny git repository, then checks which patch the
+picker keeps and which filter decided."""
 import subprocess
 import sys
 

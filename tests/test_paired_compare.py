@@ -59,8 +59,8 @@ def test_both_methods_agree_when_repeats_are_equal():
     assert runs.se == pytest.approx(items.se)
 
 
-def test_all_noise_rarely_looks_like_a_win():
-    # Two identical agents on 78 items x 10 repeats, with most items never solved. |z| >= 2 should be rare.
+def test_simulated_noise_rarely_looks_like_a_win():
+    # Simulated, seeded: two identical agents on 78 items x 10 repeats, with most items never solved. |z| >= 2 should be rare.
     rng = random.Random(20261127)
     rates = [0.0] * 44 + [rng.random() for _ in range(34)]
     draw = lambda: {(str(i), str(j)): rng.random() < p for i, p in enumerate(rates) for j in range(10)}  # noqa: E731
