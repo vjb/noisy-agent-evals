@@ -1,0 +1,21 @@
+command: python -m noisy_agent_evals.recompute
+date: 2026-12-28T04:08:12Z
+commit: 56f7871
+python: 3.8.6 Windows
+
+1. Recomputed from per-run rows: the final picker against one with an extra rule, same stored attempts
+items 83, runs 415 base / 415 arm
+base 65/415 (15.66%)  arm 66/415 (15.90%)  delta +0.24 points
+item-clustered SE 0.24 points  z +1.00
+items up/down 1/0
+runs won/lost 1/0  exact McNemar two-sided p 1.000
+
+2. Two attempts against one, NOT recomputed: the per-run rows aren't in this repository. Recorded totals:
+tasks                          one_attempt           first_version           final_version
+A+B, 78                  298/1560 (19.10%)        177/780 (22.69%)        172/780 (22.05%)
+C, 59                       22/295 (7.46%)          21/295 (7.12%)         36/295 (12.20%)
+all, 137                            14.09%                  15.99%                  17.81%
+these totals agree with the recorded differences, standard errors and z values
+
+3. Later whole-agent experiments, recorded results: 39 changes, 40 comparisons
+z of 2 or more: E91d on ABC (+1.97), W1B on D (+1.45)

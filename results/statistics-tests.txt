@@ -1,0 +1,28 @@
+command: python -m pytest -v --no-header -p no:cacheprovider tests/test_paired_compare.py tests/test_recompute.py
+date: 2026-12-28T04:08:13Z
+commit: 56f7871
+python: 3.8.6 Windows
+
+============================= test session starts =============================
+collecting ... collected 18 items
+
+tests/test_paired_compare.py::test_clustered_standard_error_by_hand PASSED [  5%]
+tests/test_paired_compare.py::test_item_flips_and_run_flips_are_counted_separately PASSED [ 11%]
+tests/test_paired_compare.py::test_exact_mcnemar[0-0-1.0] PASSED         [ 16%]
+tests/test_paired_compare.py::test_exact_mcnemar[3-3-1.0] PASSED         [ 22%]
+tests/test_paired_compare.py::test_exact_mcnemar[5-0-0.0625] PASSED      [ 27%]
+tests/test_paired_compare.py::test_exact_mcnemar[8-2-0.109375] PASSED    [ 33%]
+tests/test_paired_compare.py::test_exact_mcnemar[11-5-0.210113525390625] PASSED [ 38%]
+tests/test_paired_compare.py::test_item_rates_by_hand_with_different_repeat_counts PASSED [ 44%]
+tests/test_paired_compare.py::test_both_methods_agree_when_repeats_are_equal PASSED [ 50%]
+tests/test_paired_compare.py::test_simulated_noise_rarely_looks_like_a_win PASSED [ 55%]
+tests/test_paired_compare.py::test_no_difference_at_all_has_no_z_and_is_dropped PASSED [ 61%]
+tests/test_paired_compare.py::test_gate_needs_both_bars PASSED           [ 66%]
+tests/test_paired_compare.py::test_bad_input_is_refused PASSED           [ 72%]
+tests/test_paired_compare.py::test_command_line PASSED                   [ 77%]
+tests/test_recompute.py::test_replay_rows_give_the_recorded_result PASSED [ 83%]
+tests/test_recompute.py::test_headline_check_catches_a_wrong_number PASSED [ 88%]
+tests/test_recompute.py::test_later_experiments_are_consistent PASSED    [ 94%]
+tests/test_recompute.py::test_command PASSED                             [100%]
+
+============================= 18 passed in 3.26s ==============================
