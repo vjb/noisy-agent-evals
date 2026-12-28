@@ -3,12 +3,36 @@
 Tools for telling a real improvement in a small-model coding agent from luck.
 
 Run the same agent on the same bug twice and you may get two different answers. So when a new prompt solves a few more
-tasks, did it help, or did it get lucky? This repository holds two tools that came out of a month of that question,
-spent getting Gemma 4 E4B, a small open model, to fix real GitHub issues for a Kaggle contest.
+tasks, did it help, or did it get lucky? The two tools here came out of a month of that question, spent getting Gemma 4
+E4B, a small open model, to fix real GitHub issues for a Kaggle contest.
 
-## Did it help?
+## Try it
 
-`paired_compare` runs the numbers on old and new results for the same tasks.
+You need Python 3.8 or newer and git. There is nothing to install, and no keys.
+
+```
+git clone https://github.com/vjb/noisy-agent-evals
+cd noisy-agent-evals
+python -m noisy_agent_evals.recompute
+```
+
+It finished in under a second when tested. You should see two versions of the patch picker compared on 415 real runs, 65
+solved against 66, then the results of the month's main experiment.
+
+To compare your own runs, or to choose between two patches:
+
+```
+python -m noisy_agent_evals.paired_compare old.jsonl new.jsonl --min-z 2 --max-p 0.05
+python -m noisy_agent_evals.picker path/to/repo attempt1.patch attempt2.patch --out chosen.patch
+```
+
+Comparison files hold one run per row, with `task`, `rep` and `resolved`, as JSON lines or CSV. The picker runs code
+from the repository and the patches, so use a sandbox for anything you don't trust. It works in a temporary git worktree
+and leaves your files alone.
+
+## How it works
+
+**Did it help?** `paired_compare` compares old and new results on the same tasks.
 
 ```mermaid
 flowchart LR
@@ -22,10 +46,8 @@ flowchart LR
     G -- "no" --> D["DROP"]
 ```
 
-## Which patch?
-
-`picker` chooses between two attempts at the same issue. It is a plain script, not another AI opinion. Apart from the
-first, each filter only drops a patch when a better one remains.
+**Which patch?** `picker` chooses between two attempts at the same issue. It is a plain script, not another AI opinion.
+Apart from the first, each filter only drops a patch when a better one remains. The test filter needs pytest.
 
 ```mermaid
 flowchart TD
@@ -42,64 +64,51 @@ flowchart TD
     F7 --> O["One patch"]
 ```
 
-## What happened
-
-Making two attempts and picking one was the main gain. Share of runs solved, from the project's log:
+**What happened.** Making two attempts and picking one was the main gain. Share of tasks solved:
 
 | Tasks | One attempt | Two attempts, first version | Two attempts, final version |
 |---|---|---|---|
 | **All 137** | **14.1%** | **16.0%** | **17.8%** |
-| 59 tasks kept for a later check | 7.5% | 7.1% | 12.2% |
-| 78 tasks used to choose the design | 19.1% | 22.7% | 22.1% |
+| 59 kept for a later check | 7.5% | 7.1% | 12.2% |
+| 78 used to choose the design | 19.1% | 22.7% | 22.1% |
 
-The first version looked like a clear win on the 78 tasks: +3.59 points, z 2.52. Prompts had been tuned on other tasks,
-but several designs had already been compared on those 78. On the 59 it had never been scored on, the gain disappeared.
+The first version looked like a clear win on the 78 tasks: +3.59 points, z 2.52. The prompts had been tuned on other
+tasks, but several designs had already been compared on those 78, so they weren't fresh. On the other 59 the gain
+disappeared.
 
 Then came 39 more changes. One cleared the bar and was kept. One cleared it and then lost on other tasks. The rest were
-too close to call or worse.
+too close to call or worse. In the contest, the same final files scored between 0.03 and 0.08 across five submissions.
+The [case study](docs/CASE_STUDY.md) tells the whole story, including why the log thinks the contest scores were so low.
 
-In the contest, the same final files scored between 0.03 and 0.08 across five submissions. The log's explanation is
-that the local tasks came from public code the model had partly memorised. The [case study](docs/CASE_STUDY.md) tells
-the whole story.
+## What's real and what's simulated
 
-## Run it
-
-You need Python 3.8 or newer and git. The picker's test filter and this repository's own tests also need pytest.
-
-```
-git clone https://github.com/vjb/noisy-agent-evals
-cd noisy-agent-evals
-python -m noisy_agent_evals.recompute
-python -m noisy_agent_evals.paired_compare old.jsonl new.jsonl --min-z 2 --max-p 0.05
-python -m noisy_agent_evals.picker path/to/repo attempt1.patch attempt2.patch --out chosen.patch
-```
-
-The first command needs no data of your own. Comparison files hold one run per row, with `task`, `rep` and `resolved`,
-as JSON lines or CSV.
-
-The picker runs code from the repository and the patches, so use a sandbox for anything you don't trust. It works in a
-temporary git worktree and leaves your files alone.
+The 415 runs are real agent attempts, with task names replaced; one picker ran live and the other was replayed on them.
+The table comes from the project's own log. The tests use simulated noise and tiny invented repositories.
 
 ## Tests
 
-Statistics are checked against cases worked out by hand and against simulated noise. Each picker filter is tested on
-tiny repositories invented for the test. GitHub Actions runs the tests and the recompute command.
+```
+python -m pip install pytest
+python -m pytest
+```
+
+The statistics are checked against cases worked out by hand, and each picker filter has a test of its own.
 
 ## Limits
 
-- The solve rates above can't be reproduced here, because the per-run rows weren't saved with the log. The recompute
-  command checks that the totals agree, and fully recomputes one smaller comparison.
+- The solve rates in the table can't be reproduced here, because the runs behind them weren't saved with the log. The
+  first command only checks that the totals agree with each other.
 - Picking can't rescue two bad attempts. On 83 unfamiliar repositories the final version solved 66 of 415 runs; its
   first attempt alone would have solved 68.
-- The picker handles Python repositories with pytest. It treats a patch that only moves lines as no change, and its
+- The picker handles Python repositories only. It treats a patch that just moves lines as no change, and its
   undefined-name check can miss mistakes inside functions.
 
 ## More
 
-[Evidence for each claim](docs/PROOF.md), [lessons](LESSONS.md), [notes for coding agents](AGENTS.md), and a
-[skill](.claude/skills/noisy-eval-gating/SKILL.md) for judging a change.
+[Evidence for each claim](docs/PROOF.md), [lessons](LESSONS.md) and [notes for coding agents](AGENTS.md), which include
+a reusable skill for judging a change.
 
-## Credits
+## Credits and licence
 
-The replayed tasks come from [SWE-rebench](https://huggingface.co/datasets/nebius/SWE-rebench) by Nebius (CC BY 4.0).
-Only pass or fail results are included. The code is under the [MIT licence](LICENSE).
+The 415 replayed runs use tasks from [SWE-rebench](https://huggingface.co/datasets/nebius/SWE-rebench) by Nebius
+(CC BY 4.0). Only pass or fail results are included. The code is under the [MIT licence](LICENSE).
