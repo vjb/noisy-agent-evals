@@ -16,7 +16,7 @@ cd noisy-agent-evals
 python -m noisy_agent_evals.recompute
 ```
 
-It finished in under a second when tested. You should see two versions of the patch picker compared on 415 real runs, 65
+It finished in under a second when tested. You should see two versions of the patch picker compared on 415 saved runs, 65
 solved against 66, then the results of the month's main experiment.
 
 To compare your own runs, or to choose between two patches:
@@ -82,7 +82,7 @@ The [case study](docs/CASE_STUDY.md) tells the whole story, including why the lo
 
 ## What's real and what's simulated
 
-The 415 runs are real agent attempts, with task names replaced; one picker ran live and the other was replayed on them.
+The 415 saved runs were real agent attempts, with task names replaced; one picker ran live and the other was replayed on them.
 The table comes from the project's own log. The tests use simulated noise and tiny invented repositories.
 
 ## Tests
