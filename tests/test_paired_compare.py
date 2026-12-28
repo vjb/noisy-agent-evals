@@ -78,7 +78,7 @@ def test_no_difference_at_all_has_no_z_and_is_dropped():
 
 
 def test_gate_needs_both_bars():
-    # Ten items each gain one run and nothing is lost except on two items that also gain: high z, weak McNemar.
+    # Four items gain one run each. Two more gain two and lose one, so every loss hides behind a win: high z, weak p.
     base = side({**{f"g{i}": "000" for i in range(4)}, **{f"m{i}": "100" for i in range(2)}, "z": "000"})
     arm = side({**{f"g{i}": "100" for i in range(4)}, **{f"m{i}": "011" for i in range(2)}, "z": "000"})
     r = compare_runs(base, arm)
