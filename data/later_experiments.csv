@@ -1,0 +1,41 @@
+id,change,task_sets,compared_with,delta_points,se_points,z
+E79,Attempt 1 at temperature 0.5,ABC,E75,0.15,0.93,
+E82,Attempt 2 traces a reproduction script,ABC,E75,0.47,1.09,
+E83,Attempt 2 looks at consumers first,ABC,E75,0.07,1.11,
+E85,Import check in the picker,ABC,E75,0.00,,
+E86,Attempt 2 gets the full file list,ABC,E75,-0.15,,
+E87,Reproduction script decides disagreements,ABC,E75,-0.51,0.91,
+E88,Faster version of E82,ABC,E75,-0.11,1.28,
+E90,Simpler search step in attempt 2,ABC,E75,0.79,0.94,0.84
+E89,Adapter trained on a stronger model's traces,ABC,E90,0.30,0.89,0.34
+E91a,Rewritten consumer-first attempt 2,ABC,E90,0.95,0.84,1.13
+E91b,Consumer-first attempt 1,ABC,E90,-0.35,,-0.34
+E92b,Third attempt when the first two disagree,ABC,E91a,-1.01,0.91,
+E93a,Prompt bug fixes,ABC,E91a,-1.37,0.95,-1.45
+E95a,Wider test discovery in the picker,ABC,E91a,-0.17,0.72,-0.24
+E94a,Forgiving editor after a failed edit,ABC,E91a,-0.43,0.67,-0.64
+E97,Learned file ranker,ABC,E91a,-1.67,1.04,-1.60
+E99,Tell attempt 2 which files relate to attempt 1,ABC,E91a,-1.48,0.81,-1.83
+E101,Adapter trained on more traces,ABC,E91a,-2.10,0.83,-2.54
+E102c,Adapter trained on 6000 open-model edits,ABC,E91a,-4.23,1.50,-2.83
+E91c,Bug-fix build,ABC,E91a,-0.72,0.84,-0.85
+E91d,Picker checks verified in the scoring container,ABC,E91c,1.97,0.95,2.07
+E105a,Third attempt when both break tests,ABC,E91d,-1.61,0.93,-1.72
+E91f0,Extra picker tie-breaks,ABC,E91e,0.74,1.10,0.68
+E91f,Third attempt as a tie-breaking vote,ABC,E91e,-0.47,1.06,-0.44
+E91g,Picker clean-up rules,ABC,E91e,-0.65,0.91,-0.72
+W1A,Attempt 2 bug fixes,D,E91g,0.00,,0.00
+W1B,W1A plus room to retry,D,E91g,1.45,0.57,2.53
+W1B,W1A plus room to retry,ABC,E91e,-1.02,0.98,-1.04
+W1T,Attempt 2 runs existing tests first,D,E91g,1.45,,1.51
+W2-R3,Checks inside the loop on top of W1B,D,W1B,-1.45,0.57,-2.53
+W2-R4,Gated third attempt on top of W1B,D,W1B,-1.46,0.90,-1.62
+W3,W1B plus W1T,D,W1B,-0.48,1.33,-0.36
+B1,Tests-first attempt 2 with the normal budget,D,E91e,-0.24,0.94,-0.26
+B2,List of related files for attempt 2,D,E91e,0.24,0.64,0.38
+B3,Attempt 2 must see its own check fail first,D,E91e,0.48,0.68,0.70
+C1,Attempt 2 at temperature 0.6,D,E91e,0.48,0.91,0.53
+C2,More thinking in attempt 2,D,E91e,-0.48,0.59,-0.81
+C3,Frequency penalty 0.2 (stopped early),D,E91e,-1.01,0.71,-1.43
+C4,top_p 0.8,D,E91e,-0.48,0.84,-0.58
+C6,"Attempt 2 at temperature 1.0, top_k 64",D,E91e,-0.24,0.64,-0.38

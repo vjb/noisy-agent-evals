@@ -1,0 +1,95 @@
+{
+ "source": "Copied by hand from the original experiment log, November 8 to 18, 2026. The per-run rows are not in this repository.",
+ "note": "Each run entry is [solved, runs]. first_version is E75 in the log, final_version is E91e.",
+ "sets": {
+  "A": {
+   "tasks": 42,
+   "one_attempt": [
+    139,
+    840
+   ],
+   "first_version": [
+    89,
+    420
+   ],
+   "delta": 4.64,
+   "se": 1.95,
+   "z": 2.39,
+   "tasks_up_down": [
+    9,
+    4
+   ]
+  },
+  "B": {
+   "tasks": 36,
+   "one_attempt": [
+    159,
+    720
+   ],
+   "first_version": [
+    88,
+    360
+   ],
+   "delta": 2.36,
+   "se": 2.1,
+   "z": 1.12,
+   "tasks_up_down": [
+    10,
+    4
+   ]
+  },
+  "A+B": {
+   "tasks": 78,
+   "one_attempt": [
+    298,
+    1560
+   ],
+   "first_version": [
+    177,
+    780
+   ],
+   "final_version": [
+    172,
+    780
+   ],
+   "delta": 3.59,
+   "se": 1.42,
+   "z": 2.52,
+   "tasks_up_down": [
+    19,
+    8
+   ]
+  },
+  "C": {
+   "tasks": 59,
+   "one_attempt": [
+    22,
+    295
+   ],
+   "first_version": [
+    21,
+    295
+   ],
+   "final_version": [
+    36,
+    295
+   ]
+  }
+ },
+ "all_137_tasks_percent": {
+  "one_attempt": 14.09,
+  "first_version": 15.99
+ },
+ "final_version_all_runs": [
+  208,
+  1075
+ ],
+ "set_D": {
+  "tasks": 83,
+  "runs": 415,
+  "final_version": 66,
+  "attempt_1_alone": 68,
+  "attempt_2_alone": 63,
+  "either_attempt": 72
+ }
+}
